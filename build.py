@@ -569,7 +569,6 @@ def accueil():
 <section class="chapter hero">
   <div class="wrap hero-brand">
     <h1 class="hero-lockup">{logo("picto", "hero-picto")}{logo("word", "hero-word")}<span class="sr">{AGENCE}</span></h1>
-    <p class="mono hero-baseline">{BASELINE} pour marques qui veulent briller</p>
   </div>
   <a class="hero-down" href="#metiers" aria-label="Défiler vers nos métiers">↓</a>
 </section>
