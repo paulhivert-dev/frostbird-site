@@ -131,12 +131,18 @@ img { max-width: 100%; display: block; }
 }
 
 /* Hero */
-.hero { background: var(--rouge); color: var(--bordeaux); overflow: hidden; }
-.hero-brand { display: flex; flex-direction: column; align-items: center; }
-.hero-lockup { margin: 0; display: flex; flex-direction: column; align-items: center; width: min(100%, 480px); }
-.hero-picto { width: 72%; animation: spin-in 1.2s cubic-bezier(.2, .9, .3, 1.2) both; }
-.hero-word { width: 100%; margin-top: 6%; }
-.hero-baseline { margin: 28px 0 0; text-align: center; }
+.hero { background: var(--rouge); color: var(--bordeaux); overflow: hidden; justify-content: flex-end; padding-bottom: 72px; }
+/* Le picto en énorme, rogné par les bords ; le nom, plus petit, en bas à gauche par-dessus */
+.hero-picto {
+  position: absolute; top: -10%; right: -14%; height: 120%; width: auto;
+  color: var(--bordeaux); animation: spin-in 1.2s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.hero-word, .hero-baseline { position: relative; z-index: 1; }
+.hero .hero-down { color: var(--creme); z-index: 1; }
+.hero-brand { display: flex; flex-direction: column; align-items: flex-start; color: var(--creme); }
+.hero-lockup { margin: 0; }
+.hero-word { width: clamp(220px, 30vw, 440px); animation: rise .8s .3s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-baseline { margin: 18px 0 0; }
 .hero-down {
   position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
   font-size: 24px; text-decoration: none; animation: bob 2s ease-in-out infinite;
@@ -146,7 +152,8 @@ img { max-width: 100%; display: block; }
 @keyframes bob { 50% { transform: translate(-50%, 6px); } }
 
 @media (max-width: 860px) {
-  .hero-lockup { width: min(70%, 300px); }
+  .hero-picto { top: 4%; right: auto; left: -30vw; height: auto; width: 150vw; }
+  .hero-word { width: min(78vw, 320px); }
 }
 
 /* Ce qu'on fait : les quatre métiers, en grandes lignes cliquables */
