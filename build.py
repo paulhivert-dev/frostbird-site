@@ -554,7 +554,11 @@ def page(fichier, titre, body, active="", classe="", retour=None):
 
 # --- Pages -------------------------------------------------------------------
 def accueil():
-    metiers = "".join(f'<li><a href="prestation-{k}.html">{t}</a></li>' for k, t, _ in METIERS)
+    metiers = "".join(
+        f'<li><a href="prestation-{k}.html"><span class="display metier-nom">{t}</span>'
+        f'<span class="metier-desc">{d}</span><span class="metier-fleche" aria-hidden="true">↗</span></a></li>'
+        for k, t, d in METIERS
+    )
     # surface égale pour tous les logos : largeur ∝ √ratio (× échelle éventuelle)
     clients = "".join(
         f'<li class="client" style="--m: url(../img/clients/{f}); --w: {r ** .5 * (e[0] if e else 1):.3f}; aspect-ratio: {r}">'
@@ -563,14 +567,19 @@ def accueil():
     )
     body = f"""
 <section class="chapter hero">
-  <div class="wrap hero-grid">
-    <div class="hero-brand">
-      <h1 class="hero-lockup">{logo("picto", "hero-picto")}{logo("word", "hero-word")}<span class="sr">{AGENCE}</span></h1>
-      <p class="mono hero-baseline">{BASELINE} pour marques qui veulent briller</p>
-    </div>
-    <ul class="hero-metiers display">{metiers}</ul>
+  <div class="wrap hero-brand">
+    <h1 class="hero-lockup">{logo("picto", "hero-picto")}{logo("word", "hero-word")}<span class="sr">{AGENCE}</span></h1>
+    <p class="mono hero-baseline">{BASELINE} pour marques qui veulent briller</p>
   </div>
-  <a class="hero-down" href="#references" aria-label="Défiler vers les références">↓</a>
+  <a class="hero-down" href="#metiers" aria-label="Défiler vers nos métiers">↓</a>
+</section>
+
+<section class="chapter metiers" id="metiers">
+  <div class="wrap">
+    <h2 class="display section-title">Ce qu'on fait</h2>
+    <p class="mono section-sub">Quatre métiers, une seule équipe</p>
+    <ul class="metiers-liste">{metiers}</ul>
+  </div>
 </section>
 
 <section class="chapter references" id="references">

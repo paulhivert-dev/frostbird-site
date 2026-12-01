@@ -71,6 +71,9 @@ EN = {
     "Ils ont confié leur image à Frostbird": "They trusted Frostbird with their image",
     "Nos projets": "Our work",
     "On en parle ?": "Shall we talk?",
+    "Ce qu'on fait": "What we do",
+    "Quatre métiers, une seule équipe": "Four crafts, one team",
+    "Défiler vers nos métiers": "Scroll to what we do",
     "Frostbird sur Instagram": "Frostbird on Instagram",
     "Born to fly": "Born to fly",
 

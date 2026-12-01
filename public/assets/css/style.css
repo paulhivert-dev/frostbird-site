@@ -132,17 +132,11 @@ img { max-width: 100%; display: block; }
 
 /* Hero */
 .hero { background: var(--rouge); color: var(--bordeaux); overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
-.hero-lockup { margin: 0; display: flex; flex-direction: column; align-items: center; width: min(100%, 420px); }
+.hero-brand { display: flex; flex-direction: column; align-items: center; }
+.hero-lockup { margin: 0; display: flex; flex-direction: column; align-items: center; width: min(100%, 480px); }
 .hero-picto { width: 72%; animation: spin-in 1.2s cubic-bezier(.2, .9, .3, 1.2) both; }
 .hero-word { width: 100%; margin-top: 6%; }
-.hero-baseline { margin: 24px 0 0; width: min(100%, 420px); text-align: center; }
-.hero-metiers { list-style: none; margin: 0; padding: 0; text-align: right; color: var(--creme); }
-.hero-metiers li { font-size: clamp(40px, 6.2vw, 108px); white-space: nowrap; animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
-.hero-metiers li:nth-child(2) { animation-delay: .1s; }
-.hero-metiers li:nth-child(3) { animation-delay: .2s; }
-.hero-metiers a { text-decoration: none; transition: color .2s; }
-.hero-metiers a:hover { color: var(--bordeaux); }
+.hero-baseline { margin: 28px 0 0; text-align: center; }
 .hero-down {
   position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
   font-size: 24px; text-decoration: none; animation: bob 2s ease-in-out infinite;
@@ -152,10 +146,28 @@ img { max-width: 100%; display: block; }
 @keyframes bob { 50% { transform: translate(-50%, 6px); } }
 
 @media (max-width: 860px) {
-  .hero-grid { grid-template-columns: 1fr; justify-items: center; gap: 40px; }
-  .hero-brand { display: flex; flex-direction: column; align-items: center; }
   .hero-lockup { width: min(70%, 300px); }
-  .hero-metiers { text-align: center; }
+}
+
+/* Ce qu'on fait : les quatre métiers, en grandes lignes cliquables */
+.metiers { background: var(--bordeaux); color: var(--creme); padding: 56px 0; }
+.metiers .section-title { text-align: center; }
+.metiers .section-sub { text-align: center; margin-bottom: 40px; }
+.metiers-liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid rgba(252, 226, 209, .25); }
+.metiers-liste li { border-bottom: 2px solid rgba(252, 226, 209, .25); }
+.metiers-liste a {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px) auto; align-items: center; gap: 16px 40px;
+  padding: clamp(12px, min(2vw, 2.6svh), 24px) 0; text-decoration: none;
+}
+.metier-nom { font-size: clamp(40px, min(6.2vw, 9svh), 96px); transition: color .2s; }
+.metier-desc { font-size: 16px; line-height: 1.5; opacity: .8; }
+.metier-fleche { font-size: 32px; color: var(--rouge); transition: transform .25s; }
+.metiers-liste a:hover .metier-nom, .metiers-liste a:focus-visible .metier-nom { color: var(--rouge); }
+.metiers-liste a:hover .metier-fleche { transform: translate(6px, -6px); }
+@media (max-width: 760px) {
+  .metiers-liste a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
+  .metier-desc { grid-column: 1; grid-row: 2; font-size: 14px; }
+  .metier-fleche { grid-column: 2; grid-row: 1 / 3; font-size: 26px; }
 }
 
 /* Références */
@@ -764,7 +776,6 @@ span.work-logo {
   .lightbox button { width: 56px; height: 56px; }
 }
 @media (max-width: 380px) {
-  .hero-metiers li { font-size: 34px; }
   .contact-mail { font-size: 19px; }
 }
 .btn:disabled { opacity: .6; cursor: progress; transform: none; }
