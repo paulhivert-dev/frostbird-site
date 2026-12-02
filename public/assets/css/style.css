@@ -183,7 +183,7 @@ img { max-width: 100%; display: block; }
 .section-title { font-size: clamp(40px, 7vw, 96px); margin: 0; }
 .section-sub { margin: 16px 0 56px; opacity: .7; }
 .clients {
-  list-style: none; margin: 0 auto 72px; padding: 0;
+  list-style: none; margin: 0 auto 72px; padding: 0; max-width: 940px; /* deux lignes équilibrées */
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 5vw, 72px);
 }
 .client {

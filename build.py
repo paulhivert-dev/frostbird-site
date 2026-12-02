@@ -42,6 +42,8 @@ CLIENTS = [
     ("Gomu", "gomu.png", 1.093),
     ("Birdz Hot Chicken", "birdz.png", 1.0),
     ("First Touch", "first-touch.svg", 2.057),
+    ("Raffiné", "raffine.png", 1.353),
+    ("Le Somar", "somar.png", 8.126, .8),
 ]
 PROJETS = [
     # (catégorie, titre, date[, image de couverture dans assets/img/works, slug de l'étude de cas])
