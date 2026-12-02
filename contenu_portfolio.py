@@ -69,6 +69,28 @@ PORTFOLIO = [
                     "spike/p13.jpg", "spike/spike-mer.jpg", "spike/spike-warning.jpg"],
     },
     {
+        "slug": "climatek", "cat": "branding", "titre": "Climatek Caraïbes", "date": "2026",
+        "cover": "climatek/climatek-marine.jpg", "logo": ("climatek.png", 1.412, "#090942"),
+        "client": "Climatek Caraïbes",
+        "sous_titre": "Une entreprise de climatisation en Guadeloupe : le soleil dehors, le frais dedans",
+        "intro": "Climatek Caraïbes installe et entretient des climatisations en Guadeloupe. Le logo raconte "
+                 "le métier en une image : en haut, le soleil des Antilles ; en bas, le flocon de la fraîcheur "
+                 "que la clim apporte. Entre les deux, une ligne d'horizon, comme le passage du dehors au dedans.",
+        "services": ["Création de logo", "Identité visuelle", "Palette de couleurs"],
+        "processus": [
+            ("Brief", "Une entreprise locale qui doit inspirer confiance, et dire en un coup d'œil ce qu'elle fait."),
+            ("Recherches", "Le soleil pour la Guadeloupe et la chaleur, le flocon pour le froid : le métier tient en deux signes."),
+            ("Création", "Les deux réunis dans un écusson ovale, au contour légèrement irrégulier, comme un tampon : un sceau de qualité."),
+            ("Déclinaisons", "Bleu nuit, rouge corail et blanc : quatre versions pour les camions, les tenues et les devis."),
+        ],
+        "captures": [
+            ("climatek/climatek-marine.jpg", "Le soleil au-dessus de l'horizon, le flocon en dessous : la chaleur dehors, le frais dedans."),
+            ("climatek/climatek-corail.jpg", "Le rouge corail rappelle la chaleur des Caraïbes ; le bleu nuit, la fraîcheur."),
+        ],
+        "galerie": ["climatek/climatek-marine.jpg", "climatek/climatek-corail.jpg",
+                    "climatek/climatek-marine-blanc.jpg", "climatek/climatek-corail-blanc.jpg"],
+    },
+    {
         "slug": "rooster", "cat": "branding", "titre": "Rooster", "date": "2026",
         "cover": "rooster/rooster-word-violet.jpg", "logo": ("rooster.png", 2.662, "#ffffff"),
         "client": "Rooster",
